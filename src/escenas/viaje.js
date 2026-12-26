@@ -113,7 +113,7 @@ export function crearViaje(estado) {
       escena.background = null;
       suelo.visible = true;
       const conCaja = !!estado.extras.caja;
-      umbral = conCaja ? 2.75 : 2;
+      umbral = conCaja ? 2.9 : 2.35;
       const piso = .5; // alto de los tallos bajo el punto de apoyo
       tl = gsap.timeline();
       if (!conCaja) {

@@ -122,13 +122,13 @@ export function crearTaller(el, { alApuntar }) {
   function ajustar(w, h) {
     vista.movil = innerWidth < 900;
     vista.h = h;
-    const alto = 5.6;
+    const alto = 6.1;
     camara.fov = 30;
     // que quepa el ramo completo también en escenas angostas
     const porAncho = 3.9 / Math.max(.2, w / h);
     const altoFinal = Math.max(alto, porAncho);
     // se mira un poco más arriba del ramo para que el menú no lo tape
-    vista.cy = vista.movil ? 2.9 : 2.75;
+    vista.cy = vista.movil ? 2.95 : 2.9;
     camara.position.set(0, vista.cy, altoFinal / 2 / Math.tan(THREE.MathUtils.degToRad(15)));
     camara.lookAt(0, vista.cy, 0);
     camara.aspect = w / h;

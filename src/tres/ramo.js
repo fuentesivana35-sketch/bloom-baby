@@ -140,20 +140,26 @@ export class Ramo extends THREE.Group {
     item.malla.userData.soltar();
   }
 
-  // Cada manojo son varias varas; su número y su largo crecen con el tamaño del ramo.
+  // La compañía sobresale por los dos lados, como en el catálogo, y crece con el ramo.
   compania(estado, rapido) {
     const n = this.n;
     const d = DIS[n];
-    const borde = d.radio + d.cabeza * .7; // contorno de la cúpula de flores
+    const borde = n === 1 ? 1.02 : d.radio + d.cabeza * .72; // contorno de la cúpula de flores
     const follaje = new Set(['eucalipto', 'ruscus', 'helecho', 'olivo']);
+    // ángulos desde la vertical, en parejas izquierda y derecha
+    const ABANICO = [1.2, -1.2, .68, -.68, 1.72, -1.72, .24, -.24, .95, -.95, 1.46, -1.46];
+    const HUECOS = [.98, -.98, 1.45, -1.45, .5, -.5, 1.22, -1.22, .12, -.12, 1.72, -1.72];
+    const varasHoja = { 1: 2, 3: 4, 6: 4, 10: 6 }[n];
+    const varasFlor = { 1: 2, 3: 4, 6: 4, 10: 6 }[n];
     const quiero = new Map();
     let fi = 0, ai = 0;
-    const varasHoja = { 1: 2, 3: 3, 6: 4, 10: 5 }[n];
-    const varasFlor = { 1: 2, 3: 2, 6: 3, 10: 4 }[n];
     for (const [id, cant] of Object.entries(estado.compania)) {
       const hoja = follaje.has(id);
       for (let k = 0; k < cant; k++) {
-        for (let j = 0; j < (hoja ? varasHoja : varasFlor); j++) quiero.set(`${id}:${k}:${j}:${n}`, { id, hoja, i: hoja ? fi++ : ai++ });
+        for (let j = 0; j < (hoja ? varasHoja : varasFlor); j++) {
+          const i = hoja ? fi++ : ai++;
+          quiero.set(`${id}:${k}:${j}:${n}:${i}`, { id, hoja, i });
+        }
       }
     }
     for (const [clave, g] of this.ramas) {
@@ -162,40 +168,26 @@ export class Ramo extends THREE.Group {
       g.userData.planta.userData.soltar();
       this.ramas.delete(clave);
     }
-    const giro = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), EJE);
     for (const [clave, { id, hoja, i }] of quiero) {
       if (this.ramas.has(clave)) continue;
-      const lado = i % 2 ? -1 : 1;
-      const r = (i * .618 + .13) % 1;
-      let dir, punta, k;
-      if (hoja) {
-        // el follaje forma un collar detrás de las flores y asoma por todo el contorno
-        const a = lado * (.3 + r * 1.45);
-        dir = V(Math.sin(a), Math.cos(a), -.12).normalize();
-        k = borde * .42 + .28;
-        punta = CENTRO.clone().addScaledVector(dir, borde + .22 + (i % 3) * .08);
-        punta.z -= .3;
-      } else {
-        // los acompañantes rellenan entre las flores: unos al borde y otros dentro
-        const a = lado * (.15 + r * 1.55);
-        const lejos = i % 3 === 2 ? .55 : 1.02;
-        const x = Math.sin(a) * borde * lejos;
-        const y = Math.cos(a) * borde * lejos * .86;
-        punta = V(x, y, borde * (1.05 - lejos * .55)).applyQuaternion(giro).add(CENTRO);
-        dir = V(x * .7, 1, .35).normalize();
-        k = d.cabeza * .5 + .3;
-      }
+      const tabla = hoja ? ABANICO : HUECOS;
+      const vuelta = Math.floor(i / tabla.length);
+      const a = tabla[i % tabla.length] * (1 - vuelta * .09);
+      // arriba asoman menos para no salirse de la escena
+      const alza = Math.max(0, 1 - Math.abs(a) / .9);
+      const lejos = (hoja ? 1.5 : 1.3) - alza * .28 - vuelta * .12;
+      const punta = CENTRO.clone().add(V(Math.sin(a) * borde * lejos, Math.cos(a) * borde * lejos * .9 + d.radio * .12, hoja ? -.3 : d.radio * .3 + .1));
+      const dir = punta.clone().sub(V(0, CENTRO.y - borde * .75, punta.z - .25)).normalize();
+      const k = hoja ? borde * .7 + .22 : borde * .52 + .32;
       const planta = crearPlanta(id, '', 0);
       planta.quaternion.setFromUnitVectors(ARRIBA, dir);
-      planta.rotateY((r - .5) * .8);
-      planta.scale.setScalar(k);
-      // la punta de la vara (o su cabeza) queda en el sitio calculado
-      planta.position.copy(punta).addScaledVector(dir, -k * (hoja ? .9 : .38));
+      // las hojas se ensanchan para que se lean detrás de las flores
+      planta.scale.set(k * (hoja ? 1.35 : 1), k, k);
+      planta.position.copy(punta).addScaledVector(dir, -k * (hoja ? .85 : .4));
       const g = new THREE.Group();
       const pie = planta.position.clone().addScaledVector(dir, -k * (hoja ? .85 : .7));
-      const nudo = V(lado * .05, 1.15, 0);
       const vara = new THREE.Mesh(tallo, matTallo);
-      ponerTallo(vara, nudo, pie);
+      ponerTallo(vara, V(Math.sign(a) * .05, 1.15, 0), pie);
       vara.scale.x = vara.scale.z = .45;
       g.add(planta, vara);
       g.userData.planta = planta;
