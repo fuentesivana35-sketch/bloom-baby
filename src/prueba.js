@@ -26,7 +26,7 @@ raiz.innerHTML = `
     <article class="tarjeta" data-id="${f.id}">
       <div class="prueba-par">
         <div class="prueba-3d" data-vista></div>
-        ${f.sinImagen ? '<div class="prueba-sin">Sin imagen: no está en el catálogo</div>' : `<img src="/img/flor-${f.id}.webp" alt="${f.nombre} en el catálogo" >`}
+        ${f.sinImagen ? '<div class="prueba-sin">Sin imagen: no está en el catálogo</div>' : `<img src="${import.meta.env.BASE_URL}img/flor-${f.id}.webp" alt="${f.nombre} en el catálogo" >`}
       </div>
       <h2>${f.nombre}</h2>
       <label class="deslizador">Apertura <input type="range" min="0" max="100" value="100"> <output>100%</output></label>
