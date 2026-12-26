@@ -31,6 +31,18 @@ function fachada() {
     </div>`;
 }
 
+// la puerta donde llega la sorpresa, armada como página desplegable
+function puerta() {
+  return `
+    <div class="umbral" role="img" aria-label="La puerta de la casa, con su escalón y dos macetas">
+      <div class="pop marco"><div class="hoja-puerta"><i></i><i></i><b></b></div></div>
+      <div class="pop farol izq"></div><div class="pop farol der"></div>
+      <div class="pop planta izq"><img src="${u('marca/camada-rama.svg')}" alt=""><img src="${u('marca/camada-nena.svg')}" alt=""><span></span></div>
+      <div class="pop planta der"><img src="${u('marca/camada-rama.svg')}" alt=""><img src="${u('marca/camada-nona.svg')}" alt=""><span></span></div>
+      <div class="escalon"></div>
+    </div>`;
+}
+
 function ciudad() {
   const casas = [['#F7A6C3', 120], ['#BDE5D5', 170], ['#7C1338', 135], ['#FFF8EC', 195], ['#BDE5D5', 125], ['#F7A6C3', 160]];
   return `
@@ -134,6 +146,8 @@ export function iniciarEntrega(estado, { irA }) {
       .add(() => {
         elCiudad.hidden = true;
         letrero.textContent = 'Llegó a la puerta.';
+        fondo.innerHTML = puerta();
+        gsap.fromTo($$('.pop', fondo), { rotationX: -92, transformPerspective: 900, transformOrigin: '50% 100%' }, { rotationX: 0, duration: .9, ease: 'flor', stagger: .08 });
         v.entregar();
       }, '+=3.5');
   }
@@ -230,7 +244,7 @@ export function iniciarEntrega(estado, { irA }) {
     if (firma === firmaExtras) return;
     firmaExtras = firma;
     pintarTarjeta();
-    if (motor.ok && escena.obj && t.tipo) { tl?.kill(); elCiudad.hidden = true; t.tipo === 'recoger' ? escena.obj.mostrador() : escena.obj.reposo(); }
+    if (motor.ok && escena.obj && t.tipo) { tl?.kill(); elCiudad.hidden = true; if (t.tipo === 'envio') fondo.innerHTML = ''; t.tipo === 'recoger' ? escena.obj.mostrador() : escena.obj.reposo(); }
   });
   pintarCuando();
   pintarTarjeta();
