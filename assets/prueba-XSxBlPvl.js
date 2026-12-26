@@ -9,7 +9,7 @@ import{K as e,N as d,O as a,U as c,i,n,o,ot as l,r,s,t,u}from"./luz-BV9wW61g.js"
     <article class="tarjeta" data-id="${e.id}">
       <div class="prueba-par">
         <div class="prueba-3d" data-vista></div>
-        ${e.sinImagen?`<div class="prueba-sin">Sin imagen: no está en el catálogo</div>`:`<img src="/img/flor-${e.id}.webp" alt="${e.nombre} en el catálogo" >`}
+        ${e.sinImagen?`<div class="prueba-sin">Sin imagen: no está en el catálogo</div>`:`<img src="./img/flor-${e.id}.webp" alt="${e.nombre} en el catálogo" >`}
       </div>
       <h2>${e.nombre}</h2>
       <label class="deslizador">Apertura <input type="range" min="0" max="100" value="100"> <output>100%</output></label>
