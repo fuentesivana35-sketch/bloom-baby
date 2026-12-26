@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom Baby · Flores de papel recién cortadas (demostración)</title>
+  <meta name="description" content="Arma tu ramo en un jardín de papel. Florería ficticia: sitio de demostración por Brilla Studio.">
+  <meta name="theme-color" content="#0F3D2E">
+  <link rel="icon" href="/marca/flor.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="saltar" href="#armador">Ir a armar el ramo</a>
+  <header class="menu">
+    <nav aria-label="Principal">
+      <a class="menu-logo" href="#inicio" aria-label="Bloom Baby, inicio"><img src="/marca/logo-h.svg" alt="" width="173" height="26"></a>
+      <button type="button" class="menu-abre" aria-expanded="false" aria-controls="menu-lista">Menú</button>
+      <ul id="menu-lista">
+        <li><a href="#ramos">Ramos</a></li>
+        <li><a href="#armador">Arma tu ramo</a></li>
+        <li><a href="#camada">La camada</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+      </ul>
+      <a class="boton chico menu-pedir" href="#pedido">Pedir</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="pelicula" id="pelicula" aria-label="El jardín">
+      <div class="pelicula-fija">
+        <div class="pelicula-escena" id="escena-pelicula"></div>
+
+        <div class="capa portada" data-capa="portada">
+          <div class="portada-logo" id="portada-logo"></div>
+          <h1>Nacieron a las 6:40</h1>
+          <a class="boton claro" href="#armador">Arma tu ramo</a>
+        </div>
+
+        <div class="capa pepa" data-capa="pepa">
+          <h2>Mírala abrir</h2>
+        </div>
+
+        <div class="capa camada" data-capa="camada">
+          <h2>La camada</h2>
+          <ol class="camada-nombres">
+            <li data-parada="0"><h3>Pepa</h3><p>Amapola. La protagonista.</p></li>
+            <li data-parada="1"><h3>Nena</h3><p>Margarita. Alegra lo serio.</p></li>
+            <li data-parada="2"><h3>Lola</h3><p>Cosmos. Para fondos oscuros.</p></li>
+            <li data-parada="3"><h3>Nona</h3><p>Dalia. La elegante.</p></li>
+            <li data-parada="4"><h3>Tito</h3><p>Tulipán. Marca filas y bordes.</p></li>
+          </ol>
+          <a class="boton claro camada-fin" href="#armador">Empieza tu ramo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- versión fija: sin 3D o con movimiento reducido -->
+    <div class="estatica">
+      <section class="est-portada">
+        <div class="contenido">
+          <img src="/marca/logo-v.svg" alt="Bloom Baby" width="247" height="147" class="est-logo">
+          <p class="est-titulo">Nacieron a las 6:40</p>
+          <a class="boton" href="#armador">Arma tu ramo</a>
+        </div>
+        <img src="/img/escena-botones.webp" alt="Botones de flores de papel sobre verde oscuro" width="1600" height="631">
+      </section>
+      <section class="est-pepa">
+        <div class="contenido"><h2>Mírala abrir</h2></div>
+        <img src="/img/escena-apertura.webp" alt="Una amapola betabel abriéndose en cinco pasos" width="1600" height="576" loading="lazy">
+      </section>
+      <section class="est-camada" id="camada-fija">
+        <div class="contenido">
+          <h2>La camada</h2>
+          <ul>
+            <li><img src="/marca/camada-pepa.svg" alt=""><h3>Pepa</h3><p>Amapola. La protagonista.</p></li>
+            <li><img src="/marca/camada-nena.svg" alt=""><h3>Nena</h3><p>Margarita. Alegra lo serio.</p></li>
+            <li><img src="/marca/camada-lola.svg" alt=""><h3>Lola</h3><p>Cosmos. Para fondos oscuros.</p></li>
+            <li><img src="/marca/camada-nona.svg" alt=""><h3>Nona</h3><p>Dalia. La elegante.</p></li>
+            <li><img src="/marca/camada-tito.svg" alt=""><h3>Tito</h3><p>Tulipán. Marca filas y bordes.</p></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section id="armador" class="seccion-armador" aria-labelledby="titulo-armador"></section>
+    <section id="entrega" class="seccion entrega" aria-label="Entrega"></section>
+    <section id="pedido" class="seccion pedido" aria-label="Resumen y pedido"></section>
+    <section id="ramos" class="seccion ramos" aria-label="Los ramos"></section>
+    <section id="sucursales" class="seccion sucursales" aria-label="Sucursales"></section>
+
+    <section id="cierre" class="cierre" aria-label="Cierre">
+      <div class="cierre-fija">
+        <div class="cierre-escena" id="escena-cierre"><img src="/img/escena-jardin.webp" alt="Un jardín completo de flores de papel" loading="lazy" width="1600" height="887"></div>
+        <div class="cierre-frase"><h2>Florece, baby.</h2></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="/marca/logo-h.svg" alt="Bloom Baby" width="173" height="26">
+    <nav aria-label="Pie">
+      <a href="#ramos">Ramos</a><a href="#armador">Arma tu ramo</a><a href="#camada">La camada</a><a href="#sucursales">Sucursales</a><a href="#pedido">Pedir</a>
+    </nav>
+    <div class="pie-sucursales" id="pie-sucursales"></div>
+    <p>Marca ficticia. Sitio de demostración por Brilla Studio</p>
+  </footer>
+
+  <aside class="barra" id="barra" aria-label="Tu pedido" hidden></aside>
+  <noscript><p class="sin-js">Este sitio necesita JavaScript para armar ramos.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
