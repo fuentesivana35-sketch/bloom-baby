@@ -1,4 +1,4 @@
-import{K as e,N as d,O as a,U as c,i,n,o,ot as l,r,s,t,u}from"./luz-BV9wW61g.js";var f=[...e,...c.map(e=>({...e,colores:[``]})),{id:`cosmos`,nombre:`Cosmos (Lola)`,colores:[`blanco`],sinImagen:!0}],p=document.querySelector(`#prueba`);p.className=`prueba`,p.innerHTML=`
+import{K as e,N as d,O as a,U as c,i,n,o,ot as l,r,s,t,u}from"./luz-D4SVwS9g.js";var f=[...e,...c.map(e=>({...e,colores:[``]})),{id:`cosmos`,nombre:`Cosmos (Lola)`,colores:[`blanco`],sinImagen:!0}],p=document.querySelector(`#prueba`);p.className=`prueba`,p.innerHTML=`
   <header class="prueba-cabeza">
     <h1>Prueba de flores</h1>
     <p>A la izquierda el modelo de papel; a la derecha, la imagen del catálogo.</p>
