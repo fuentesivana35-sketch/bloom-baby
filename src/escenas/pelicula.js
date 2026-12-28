@@ -5,19 +5,11 @@ import { ponerLuz, sueloSombra } from '../tres/luz.js';
 import { azar } from '../tres/petalos.js';
 import { motor } from '../tres/motor.js';
 import { CAMADA, PALETA } from '../datos.js';
+import { T } from './tiempos.js';
 import { acotar, tramo, suave } from '../comun.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
-// Momentos del scroll (0 a 1). Los usa también el texto.
-export const T = {
-  portada: [0, .08],
-  pepa: [.1, .36],
-  entrar: [.36, .45],
-  vuelo: [.45, .93],
-  paradas: CAMADA.map((_, i) => .5 + i * .085),
-  fin: .93,
-};
 const SUELO_Z = CAMADA.map((_, i) => -7 - i * 7); // dónde está cada flor con nombre
 
 export function crearPelicula(leer) {
@@ -170,8 +162,6 @@ export function crearPelicula(leer) {
     sembrar(medio * (w / h));
   }
 
-  const amanecer = { ini: 0 };
-  const noche = new THREE.Color('#08261c');
   const dia = new THREE.Color(PALETA.tallo);
   const rocio = new THREE.Color(PALETA.rocio);
   const polen = new THREE.Color(PALETA.polen);
@@ -196,23 +186,19 @@ export function crearPelicula(leer) {
     return -38;
   }
 
-  function cuadro(t) {
+  function cuadro() {
     const p = leer();
-    if (!amanecer.ini) amanecer.ini = t;
-    const sale = acotar((t - amanecer.ini) / 2.6);
     const enCamada = p >= T.entrar[1] - .012;
     camada.visible = enCamada;
     pepa.visible = !enCamada && p > T.portada[1] * .5;
     portada.visible = !enCamada && p < T.pepa[0] + .06;
 
     if (!enCamada) {
-      // amanece en la portada
-      const luz = suave(sale);
       const rosa = suave(tramo(p, T.portada[1], T.pepa[0] + .06));
-      fondo.copy(noche).lerp(dia, luz).lerp(rocio, rosa);
-      ambiente.intensity = 1 + .75 * luz;
-      sol.intensity = .5 + 1.6 * luz;
-      sol.position.set(-9 + 3 * luz, 2.5 + 4.5 * luz, 5);
+      fondo.copy(dia).lerp(rocio, rosa);
+      ambiente.intensity = 1.75;
+      sol.intensity = 2.1;
+      sol.position.set(-6, 7, 5);
       sol.target.position.set(0, 0, 0);
 
       portada.position.y = -suave(tramo(p, T.portada[1] - .02, T.pepa[0] + .06)) * 7;

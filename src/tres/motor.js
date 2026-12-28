@@ -1,20 +1,20 @@
 // Un solo renderizador que se muda a la escena más visible. Baja la calidad en equipos lentos.
-import * as THREE from 'three';
+// Aquí no se importa Three.js: llega después, en `lib`.
 import { quieto } from '../comun.js';
 
-export const motor = { ok: false, calidad: 2, activa: null };
+export const motor = { ok: false, calidad: 2, activa: null, lib: null };
 const etapas = [];
 let render = null;
 
-export function iniciarMotor() {
-  if (quieto || /[?&]sin3d\b/.test(location.search)) return false;
+export const puede3d = () => !quieto && !/[?&]sin3d\b/.test(location.search) && 'WebGL2RenderingContext' in window;
+
+export function iniciarMotor(lib) {
   try {
-    render = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    render = lib.crearRender();
   } catch {
     return false;
   }
-  render.shadowMap.enabled = true;
-  render.shadowMap.type = THREE.PCFShadowMap;
+  motor.lib = lib;
   render.domElement.className = 'lienzo';
   render.domElement.setAttribute('aria-hidden', 'true');
   render.domElement.addEventListener('webglcontextlost', (e) => {
@@ -38,7 +38,7 @@ export function etapa(el, crear) {
     get obj() { return e.obj; },
     preparar() {
       if (!motor.ok) return null;
-      if (!e.obj) e.obj = e.crear();
+      if (!e.obj) e.obj = e.crear(motor.lib);
       return e.obj;
     },
   };
@@ -80,7 +80,7 @@ function cuadro(ms) {
     if (peso > area) { area = peso; mejor = e; }
   }
   if (!mejor) return;
-  if (!mejor.obj) mejor.obj = mejor.crear();
+  if (!mejor.obj) mejor.obj = mejor.crear(motor.lib);
 
   if (mejor !== motor.activa) {
     const vieja = motor.activa;
@@ -120,6 +120,7 @@ function cuadro(ms) {
   }
   mejor.obj.cuadro?.(ms / 1000, dt);
   render.render(mejor.obj.escena, mejor.obj.camara);
+  mejor.el.classList.add('pintada'); // ya se puede retirar la imagen fija
 
   // calidad automática
   if (real < 250 && !document.hidden) {

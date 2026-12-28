@@ -27,7 +27,12 @@
   <main id="inicio">
     <section class="pelicula" id="pelicula" aria-label="El jardín">
       <div class="pelicula-fija">
-        <div class="pelicula-escena" id="escena-pelicula"></div>
+        <div class="pelicula-escena" id="escena-pelicula">
+          <picture class="poster">
+            <source media="(orientation: portrait)" srcset="./img/portada-m.webp" width="659" height="1376">
+            <img src="/img/portada.webp" alt="" width="1600" height="1000" fetchpriority="high">
+          </picture>
+        </div>
 
         <div class="capa portada" data-capa="portada">
           <div class="portada-logo" id="portada-logo"></div>
@@ -57,11 +62,11 @@
     <div class="estatica">
       <section class="est-portada">
         <div class="contenido">
-          <img src="/marca/logo-v.svg" alt="Bloom Baby" width="247" height="147" class="est-logo">
+          <img loading="lazy" src="/marca/logo-v.svg" alt="Bloom Baby" width="247" height="147" class="est-logo">
           <p class="est-titulo">Nacieron a las 6:40</p>
           <a class="boton" href="#armador">Arma tu ramo</a>
         </div>
-        <img src="/img/escena-botones.webp" alt="Botones de flores de papel sobre verde oscuro" width="1600" height="631">
+        <img loading="lazy" src="/img/escena-botones.webp" alt="Botones de flores de papel sobre verde oscuro" width="1600" height="631">
       </section>
       <section class="est-pepa">
         <div class="contenido"><h2>Mírala abrir</h2></div>
@@ -71,11 +76,11 @@
         <div class="contenido">
           <h2>La camada</h2>
           <ul>
-            <li><img src="/marca/camada-pepa.svg" alt=""><h3>Pepa</h3><p>Amapola. La protagonista.</p></li>
-            <li><img src="/marca/camada-nena.svg" alt=""><h3>Nena</h3><p>Margarita. Alegra lo serio.</p></li>
-            <li><img src="/marca/camada-lola.svg" alt=""><h3>Lola</h3><p>Cosmos. Para fondos oscuros.</p></li>
-            <li><img src="/marca/camada-nona.svg" alt=""><h3>Nona</h3><p>Dalia. La elegante.</p></li>
-            <li><img src="/marca/camada-tito.svg" alt=""><h3>Tito</h3><p>Tulipán. Marca filas y bordes.</p></li>
+            <li><img loading="lazy" src="/marca/camada-pepa.svg" alt=""><h3>Pepa</h3><p>Amapola. La protagonista.</p></li>
+            <li><img loading="lazy" src="/marca/camada-nena.svg" alt=""><h3>Nena</h3><p>Margarita. Alegra lo serio.</p></li>
+            <li><img loading="lazy" src="/marca/camada-lola.svg" alt=""><h3>Lola</h3><p>Cosmos. Para fondos oscuros.</p></li>
+            <li><img loading="lazy" src="/marca/camada-nona.svg" alt=""><h3>Nona</h3><p>Dalia. La elegante.</p></li>
+            <li><img loading="lazy" src="/marca/camada-tito.svg" alt=""><h3>Tito</h3><p>Tulipán. Marca filas y bordes.</p></li>
           </ul>
         </div>
       </section>
@@ -106,6 +111,6 @@
 
   <aside class="barra" id="barra" aria-label="Tu pedido" hidden></aside>
   <noscript><p class="sin-js">Este sitio necesita JavaScript para armar ramos.</p></noscript>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/arranque.js"></script>
 </body>
 </html>

@@ -7,7 +7,6 @@ import {
 import { TAM, FLOR, COMP, PAPEL, pesos, agregarFlor, quitarFlor, sobrantes, cambiarTamano, manojos, cuenta, completo } from '../logica.js';
 import { $, $$, u, escapar, icono, avisar, alCambiar, gsap, quieto, esMovil } from '../comun.js';
 import { etapa, motor } from '../tres/motor.js';
-import { crearTaller } from '../escenas/taller.js';
 
 const PASOS = [
   ['tamano', 'Tamaño'], ['flores', 'Flores'], ['compania', 'Compañía'], ['vistelo', 'Vístelo'], ['extras', 'Extras'], ['nombre', 'Ponle nombre'],
@@ -58,8 +57,8 @@ export function iniciarArmador(estado, { irA }) {
   let origenNuevo = null;
   let nombrePrevio = '';
 
-  const escena = etapa(elEscena, () => {
-    const t = crearTaller(elEscena, { alApuntar: ponerEtiqueta });
+  const escena = etapa(elEscena, (lib) => {
+    const t = lib.crearTaller(elEscena, { alApuntar: ponerEtiqueta });
     queueMicrotask(() => sincronizar({ rapido: true }));
     return t;
   });

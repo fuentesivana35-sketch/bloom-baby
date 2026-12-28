@@ -4,7 +4,6 @@ import { ENVIO, SUCURSALES, BLOQUES, PALETA, HORARIO, AVISO_GATOS } from '../dat
 import { TAM, FLOR, pesos, cuenta, completo, ahoraLocal, bloquesDisponibles, primeraFecha, textoFecha, textoBloque, validarEntrega } from '../logica.js';
 import { $, $$, u, escapar, icono, avisar, alCambiar, gsap, quieto } from '../comun.js';
 import { etapa, motor } from '../tres/motor.js';
-import { crearViaje } from '../escenas/viaje.js';
 
 export const logoSVG = (k, color, clase = '') => {
   const l = marca.logos[k];
@@ -103,8 +102,8 @@ export function iniciarEntrega(estado, { irA }) {
   const elCiudad = $('[data-ciudad]', raiz);
   const fondo = $('[data-fondo]', raiz);
   const letrero = $('[data-letrero]', raiz);
-  const escena = etapa(elEscena, () => {
-    const v = crearViaje(estado);
+  const escena = etapa(elEscena, (lib) => {
+    const v = lib.crearViaje(estado);
     queueMicrotask(() => animar());
     return v;
   });

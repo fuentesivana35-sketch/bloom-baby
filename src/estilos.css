@@ -119,6 +119,16 @@ button { cursor: pointer; }
 .pelicula { height: 900svh; background: var(--tallo); }
 .pelicula-fija { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .pelicula-escena { position: absolute; inset: 0; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.pintada > .poster { opacity: 0; transition: opacity .5s var(--curva); pointer-events: none; }
+/* la segunda «o» se abre en flor. Son elementos HTML para que la anime la tarjeta gráfica. */
+.marca-viva { position: relative; }
+.o-flor { position: absolute; inset: 0; }
+.o-flor i { position: absolute; border-radius: 50%; background: var(--tallo); }
+.o-flor .petalo { transform: scaleX(.3); animation: petalo 1.2s var(--curva) forwards; }
+.o-flor .centro { animation: centro 1.2s .9s var(--curva) forwards; }
+@keyframes petalo { to { transform: translate(var(--x), var(--y)); } }
+@keyframes centro { to { transform: scale(2.353, .571); } }
 .capa { position: absolute; inset: 0; pointer-events: none; padding: calc(var(--barra) + var(--e3)) var(--e3) var(--e5); }
 .capa a, .capa li { pointer-events: auto; }
 .portada { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--e3); text-align: center; color: var(--talco); padding-top: calc(var(--barra) + var(--e4)); }
@@ -408,6 +418,7 @@ address { font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-property: opacity !important; transform: none; }
   .boton:hover { transform: none; }
+  .o-flor .petalo { transform: translate(var(--x), var(--y)); }
   [data-entra] { translate: none; }
 }
 

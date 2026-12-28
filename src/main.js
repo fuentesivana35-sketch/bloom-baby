@@ -1,15 +1,11 @@
-import '@fontsource/chonburi';
-import '@fontsource-variable/instrument-sans';
-import './estilos.css';
+// Todo lo que no hace falta para pintar la portada. Lo carga arranque.js.
 import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import marca from './marca.json';
 import { SUCURSALES, PALETA, HORARIO } from './datos.js';
 import { estadoInicial } from './logica.js';
 import { $, $$, gsap, quieto, esMovil, tramo, revelar } from './comun.js';
-import { motor, iniciarMotor, etapa } from './tres/motor.js';
-import { crearPelicula, T } from './escenas/pelicula.js';
-import { crearCierre } from './escenas/cierre.js';
+import { motor, iniciarMotor, etapa, puede3d } from './tres/motor.js';
+import { T } from './escenas/tiempos.js';
 import { iniciarArmador } from './ui/armador.js';
 import { iniciarEntrega, logoSVG } from './ui/entrega.js';
 import { iniciarRamos, iniciarSucursales } from './ui/ramos.js';
@@ -17,7 +13,7 @@ import { iniciarRamos, iniciarSucursales } from './ui/ramos.js';
 gsap.registerPlugin(ScrollTrigger);
 const estado = estadoInicial();
 const html = document.documentElement;
-const hay3d = iniciarMotor();
+const hay3d = puede3d();
 if (!hay3d) html.classList.add('quieto');
 
 // ---------- scroll ----------
@@ -33,7 +29,7 @@ const pelicula = $('#pelicula');
 const posPelicula = (p) => pelicula.offsetTop + p * (pelicula.offsetHeight - innerHeight);
 
 // lleva directo a cada sección, sin obligar a ver la película
-function irA(destino, { foco = true } = {}) {
+export function irA(destino, { foco = true } = {}) {
   let el = destino;
   let y;
   if (el?.id === 'camada' || el === 'camada') {
@@ -51,48 +47,6 @@ function irA(destino, { foco = true } = {}) {
     el.focus({ preventScroll: true });
   }
 }
-
-// ---------- menú ----------
-const abre = $('.menu-abre');
-const cerrarMenu = () => { abre.setAttribute('aria-expanded', 'false'); $('.menu').classList.remove('abierto'); };
-abre.addEventListener('click', () => {
-  const si = abre.getAttribute('aria-expanded') !== 'true';
-  abre.setAttribute('aria-expanded', si);
-  $('.menu').classList.toggle('abierto', si);
-});
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('.menu').classList.contains('abierto')) { cerrarMenu(); abre.focus(); } });
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a || e.defaultPrevented) return;
-  const id = a.getAttribute('href').slice(1);
-  const destino = id === 'camada' ? 'camada' : document.getElementById(id);
-  if (!destino) return;
-  e.preventDefault();
-  cerrarMenu();
-  irA(destino);
-  history.replaceState(null, '', '#' + id);
-});
-
-// ---------- portada: la segunda «o» se abre ----------
-function portadaLogo() {
-  const l = marca.logos.v;
-  const partes = l.d.split(/(?=M)/);
-  partes.splice(5, 1); // el hueco en forma de flor de la segunda «o»
-  const cx = 329.95, cy = 80.4, R = 8.6, r = 5.6;
-  const petalos = Array.from({ length: 5 }, (_, i) => {
-    const a = -Math.PI / 2 + i * Math.PI * 2 / 5;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" data-x="${(Math.cos(a) * R).toFixed(2)}" data-y="${(Math.sin(a) * R).toFixed(2)}"/>`;
-  }).join('');
-  $('#portada-logo').innerHTML = `<svg viewBox="${l.caja.join(' ')}" role="img" aria-label="Bloom Baby"><path fill="${PALETA.cachete}" d="${partes.join('')}"/><g fill="${PALETA.tallo}" class="o-flor"><ellipse cx="${cx}" cy="${cy}" rx="3.4" ry="14"/>${petalos}</g></svg>`;
-  const circulos = $$('#portada-logo circle');
-  const centro = $('#portada-logo ellipse');
-  if (quieto) return;
-  gsap.set(circulos, { scaleX: .3, transformOrigin: '50% 50%' });
-  gsap.timeline({ delay: .9 })
-    .to(circulos, { x: (_, el) => +el.dataset.x, y: (_, el) => +el.dataset.y, scaleX: 1, duration: 1.2, ease: 'flor', stagger: .11 })
-    .to(centro, { attr: { rx: 8, ry: 8 }, duration: 1.2, ease: 'flor' }, 0);
-}
-portadaLogo();
 
 // ---------- película ----------
 let progreso = 0;
@@ -138,13 +92,21 @@ const progresoCierre = () => {
   return Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / Math.max(1, r.height - innerHeight * .2)));
 };
 if (hay3d) {
-  etapa($('#escena-pelicula'), () => crearPelicula(() => progreso));
-  etapa($('#escena-cierre'), () => crearCierre(progresoCierre));
+  etapa($('#escena-pelicula'), (lib) => lib.crearPelicula(() => progreso));
+  etapa($('#escena-cierre'), (lib) => lib.crearCierre(progresoCierre));
 }
 
-// al entrar con un ancla (o recargar) se respeta la sección
-const ancla = location.hash.slice(1);
-if (ancla) requestAnimationFrame(() => irA(ancla === 'camada' ? 'camada' : document.getElementById(ancla) || $('#inicio'), { foco: false }));
-addEventListener('load', () => { ScrollTrigger.refresh(); lenis?.resize(); });
+// El 3D se pide aparte, cuando la página ya responde.
+export async function iniciar3d() {
+  if (!hay3d) return;
+  try {
+    const lib = await import('./tres/todo.js');
+    await new Promise((r) => setTimeout(r));
+    if (iniciarMotor(lib)) return;
+  } catch { /* sin 3D: queda la versión fija */ }
+  html.classList.add('quieto');
+}
+
+ScrollTrigger.refresh();
 new ResizeObserver(() => lenis?.resize()).observe(document.body);
 window.__bloom = { estado, motor, irA, T, posPelicula, esMovil, logoSVG };
